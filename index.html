@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIC Annual SDR Template Guide – Brokers 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8930A;
+    --gold-light: #F5C842;
+    --gold-pale: #FDF6DC;
+    --navy: #0D1F3C;
+    --navy-mid: #1A3560;
+    --slate: #3D5278;
+    --ash: #F2F4F8;
+    --white: #FFFFFF;
+    --text: #1A2035;
+    --muted: #64748B;
+    --green: #0F6B3A;
+    --green-light: #E6F4EE;
+    --red: #B91C1C;
+    --red-light: #FEE2E2;
+    --blue-accent: #1D4ED8;
+    --blue-light: #EFF6FF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* ── SLIDE CONTAINER ── */
+  .deck { width: 100vw; height: 100vh; position: relative; }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .slide.active {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* ── SLIDE LAYOUTS ── */
+  .slide-cover {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1e3a6e 100%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+  }
+  .slide-cover::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(200,147,10,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(245,200,66,0.10) 0%, transparent 50%);
+  }
+  .cover-grid {
+    position: absolute;
+    inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+                      linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+    background-size: 48px 48px;
+  }
+  .cover-inner { position: relative; z-index:2; padding: 40px; max-width: 820px; }
+  .nic-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .cover-title span { color: var(--gold-light); font-style: italic; }
+  .cover-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+  .cover-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── CONTENT SLIDE ── */
+  .slide-content {
+    background: var(--ash);
+    display: flex;
+    flex-direction: column;
+  }
+  .slide-header {
+    background: var(--navy);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .slide-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .slide-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: rgba(200,147,10,0.15);
+    color: var(--gold-light);
+    padding: 3px 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(200,147,10,0.3);
+  }
+  .slide-htitle {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(20px, 2.8vw, 32px);
+    color: var(--white);
+    flex: 1;
+  }
+
+  .slide-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 20px 24px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .card-blue { border-left-color: var(--blue-accent); }
+  .card-green { border-left-color: var(--green); }
+  .card-red { border-left-color: var(--red); }
+  .card-slate { border-left-color: var(--slate); }
+
+  .card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .card p { font-size: 14px; line-height: 1.65; color: var(--text); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  /* ── FIELD ROWS ── */
+  .field-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .field-table thead tr { background: var(--navy); color: var(--white); }
+  .field-table thead th { padding: 10px 14px; text-align: left; font-weight: 500; font-size: 12px; letter-spacing:0.5px; }
+  .field-table tbody tr:nth-child(even) { background: #F7F9FC; }
+  .field-table tbody td { padding: 9px 14px; border-bottom: 1px solid #E5EAF2; vertical-align: top; }
+  .field-table tbody td:first-child { font-weight: 600; color: var(--navy); }
+  .field-table tbody td code {
+    font-family: 'DM Mono', monospace;
+    background: #EEF2FA;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--blue-accent);
+  }
+
+  /* ── EXAMPLE BLOCK ── */
+  .example-wrap {
+    background: var(--white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .example-head {
+    background: var(--navy-mid);
+    padding: 10px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+  }
+  .example-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .example-table th {
+    background: #F2F4F8;
+    padding: 8px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .example-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #F0F3F8;
+    color: var(--text);
+  }
+  .example-table tr:last-child td { font-weight: 700; background: #EFF6FF; color: var(--navy); }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .badge-gold { background: #FEF3C7; color: #92400E; }
+  .badge-blue { background: var(--blue-light); color: var(--blue-accent); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-red { background: var(--red-light); color: var(--red); }
+
+  /* ── STEP LIST ── */
+  .steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .steps li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--white);
+    border-radius: 7px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.55;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .step-num {
+    width: 24px; height: 24px; min-width: 24px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── WARNING / TIP BOXES ── */
+  .tip {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 16px; border-radius: 7px; font-size: 13.5px; line-height: 1.6;
+  }
+  .tip-warn { background: #FFFBEB; border: 1px solid #FDE68A; }
+  .tip-info { background: var(--blue-light); border: 1px solid #BFDBFE; }
+  .tip-good { background: var(--green-light); border: 1px solid #A7F3D0; }
+  .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(13,31,60,0.92);
+    backdrop-filter: blur(12px);
+    padding: 10px 20px;
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.7);
+    font-size: 18px; padding: 4px 8px; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  nav button:hover { background: rgba(255,255,255,0.1); color: white; }
+  nav button:disabled { opacity: 0.25; cursor: default; }
+  #slide-counter {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    min-width: 60px;
+    text-align: center;
+  }
+  .dot-row { display: flex; gap: 5px; align-items: center; }
+  .dot {
+    width: 6px; height: 6px; border-radius: 3px;
+    background: rgba(255,255,255,0.25);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .dot.active { background: var(--gold); width: 18px; }
+
+  /* ── SDR OVERVIEW GRID ── */
+  .sdr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 14px; }
+  .sdr-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-top: 3px solid var(--gold);
+    transition: transform 0.2s;
+  }
+  .sdr-card:hover { transform: translateY(-2px); }
+  .sdr-code { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
+  .sdr-name { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; line-height: 1.3; }
+  .sdr-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* highlight focus cards */
+  .sdr-card.focus { border-top-color: var(--blue-accent); }
+  .sdr-card.focus .sdr-code { color: var(--blue-accent); }
+
+  /* section label inside body */
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+
+  /* scroll helper */
+  .slide-body::-webkit-scrollbar { width: 5px; }
+  .slide-body::-webkit-scrollbar-track { background: transparent; }
+  .slide-body::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ══ SLIDE 1: COVER ══ -->
+  <div class="slide slide-cover active" data-slide="1">
+    <div class="cover-grid"></div>
+    <div class="cover-inner">
+      <div class="nic-badge">National Insurance Commission · Ghana</div>
+      <h1 class="cover-title">Annual SDR Template<br><span>Guide for Brokers</span></h1>
+      <p class="cover-sub">A step-by-step guide to correctly completing the<br>Statutory Data Returns for each reporting period</p>
+      <div class="cover-pills">
+        <span class="pill">SDR2 · Balance Sheet</span>
+        <span class="pill">SDR2i · Liabilities & Equity</span>
+        <span class="pill">SDR3 · Income Statement</span>
+        <span class="pill">SDR3i · G&A Expenses</span>
+        <span class="pill">SDR4–10 · Other Returns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 2: OVERVIEW ══ -->
+  <div class="slide slide-content" data-slide="2">
+    <div class="slide-header">
+      <span class="slide-num">02 / 13</span>
+      <span class="slide-tag">OVERVIEW</span>
+      <h2 class="slide-htitle">What's in This Template?</h2>
+    </div>
+    <div class="slide-body">
+      <div class="tip tip-info">
+        <span class="tip-icon">ℹ️</span>
+        <span>This workbook is the <strong>Statutory Data Return</strong> submitted to NIC. It covers your broker's financial position, income, commissions, claims, and corporate governance — all for the <strong>current reporting period</strong> as indicated on the template (e.g. Q1 = Jan–Mar, Q2 = Jan–Jun, Q3 = Jan–Sep, Annual/Q4 = Jan–Dec).</span>
+      </div>
+      <div class="sdr-grid">
+        <div class="sdr-card focus">
+          <div class="sdr-code">SDR2</div>
+          <div class="sdr-name">Statement of Assets</div>
+          <div class="sdr-desc">Investments, receivables & fixed assets as at year-end</div>
+        </div>
+        <div class="sdr-card focus">
+          <div class="sdr-code">SDR2i</div>
+          <div class="sdr-name">Liabilities & Equity</div>
+          <div class="sdr-desc">Payables, long-term liabilities and shareholders' equity</div>
+        </div>
+        <div class="sdr-card focus">
+          <div class="sdr-code">SDR3</div>
+          <div class="sdr-name">Statement of Income</div>
+          <div class="sdr-desc">Commission income, expenses and profit/loss</div>
+        </div>
+        <div class="sdr-card focus">
+          <div class="sdr-code">SDR3i</div>
+          <div class="sdr-name">G&A Expenses Detail</div>
+          <div class="sdr-desc">Line-by-line breakdown of admin expenses</div>
+        </div>
+        <div class="sdr-card">
+          <div class="sdr-code">SDR4</div>
+          <div class="sdr-name">Investments Summary</div>
+          <div class="sdr-desc">Movement schedule for all investment categories</div>
+        </div>
+        <div class="sdr-card">
+          <div class="sdr-code">SDR5 / 5i</div>
+          <div class="sdr-name">Commission Analysis</div>
+          <div class="sdr-desc">Commission by insurer and by class of business</div>
+        </div>
+        <div class="sdr-card">
+          <div class="sdr-code">SDR6 / 6i</div>
+          <div class="sdr-name">Claims & Commission</div>
+          <div class="sdr-desc">Unpaid claims and outstanding commissions</div>
+        </div>
+        <div class="sdr-card">
+          <div class="sdr-code">SDR10</div>
+          <div class="sdr-name">Statutory Returns</div>
+          <div class="sdr-desc">Corporate info, directors, staff & branch data</div>
+        </div>
+      </div>
+      <div class="card card-blue" style="margin-top:4px;">
+        <h3>📅 Reporting Periods — Cumulative Logic</h3>
+        <p>Periods are <strong>cumulative from 1 January</strong> of the reporting year. Always cover the full period to date, not just the quarter in isolation:</p>
+        <table class="field-table" style="margin-top:10px;">
+          <thead><tr><th>Period Code</th><th>Months Covered</th><th>Balance Sheet Date</th></tr></thead>
+          <tbody>
+            <tr><td>Q1</td><td>January – March</td><td>31 March</td></tr>
+            <tr><td>Q2</td><td>January – June</td><td>30 June</td></tr>
+            <tr><td>Q3</td><td>January – September</td><td>30 September</td></tr>
+            <tr><td>Annual / Q4</td><td>January – December</td><td>31 December</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip tip-warn">
+        <span class="tip-icon">⚠️</span>
+        <span>All figures must be in <strong>Ghana Cedis (GHC)</strong>. Current Period = <strong>the period shown on the template header</strong>; Prior Period = the equivalent prior-year period. Never leave computed total cells empty — these are formula-driven and validate automatically.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 3: GENERAL RULES ══ -->
+  <div class="slide slide-content" data-slide="3">
+    <div class="slide-header">
+      <span class="slide-num">03 / 13</span>
+      <span class="slide-tag">GENERAL RULES</span>
+      <h2 class="slide-htitle">Before You Start — Key Rules</h2>
+    </div>
+    <div class="slide-body">
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Enter the <strong>Name of Company</strong> at the top of every sheet — this cell is referenced across the workbook.</span></li>
+        <li><span class="step-num">2</span><span>Only enter data in the <strong>white/unlocked cells</strong>. Shaded or formula cells compute automatically — do not type over them.</span></li>
+        <li><span class="step-num">3</span><span>Enter <strong>Current Period</strong> figures covering all activity from the <strong>start of the year up to the end of the reporting period</strong> (periods are cumulative — Q2 covers Jan–Jun, Q3 covers Jan–Sep, Annual/Q4 covers Jan–Dec). Enter prior-year comparatives where requested.</span></li>
+        <li><span class="step-num">4</span><span>All amounts are in <strong>Ghana Cedis (GHC)</strong>. Do not include currency symbols — just the numeric value.</span></li>
+        <li><span class="step-num">5</span><span>Zeros <em>(0)</em> are valid entries. Do not leave mandatory cells blank — enter <strong>0</strong> if not applicable.</span></li>
+        <li><span class="step-num">6</span><span>Check the <strong>Validation sheet</strong> before submission — "OK" must show for all items. If it shows an error, revisit your totals.</span></li>
+        <li><span class="step-num">7</span><span>Dividend payouts in SDR3 must be entered as <strong>negative numbers</strong> (e.g. <code>-50,000</code>).</span></li>
+      </ul>
+      <div class="grid-2">
+        <div class="tip tip-good">
+          <span class="tip-icon">✅</span>
+          <span><strong>Do:</strong> Complete sheets in order — SDR2 → SDR2i → SDR3 → SDR3i → rest. This ensures cross-sheet formula references resolve correctly.</span>
+        </div>
+        <div class="tip tip-warn">
+          <span class="tip-icon">⚠️</span>
+          <span><strong>Don't:</strong> Delete rows or columns. The structure is fixed by NIC. If you need more rows (e.g. SDR6), duplicate only the data rows — never header or total rows.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 4: SDR2 — CASH & INVESTMENTS ══ -->
+  <div class="slide slide-content" data-slide="4">
+    <div class="slide-header">
+      <span class="slide-num">04 / 13</span>
+      <span class="slide-tag">SDR2</span>
+      <h2 class="slide-htitle">SDR2 — Assets: Cash &amp; Investments</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card card-blue">
+        <h3>Purpose</h3>
+        <p>SDR2 captures everything your brokerage <strong>owns</strong> as at the <strong>end of the reporting period</strong>. It is the <em>assets side</em> of your balance sheet. Figures flow into the Validation sheet to confirm your books balance against SDR2i (liabilities + equity).</p>
+      </div>
+
+      <div class="example-wrap">
+        <div class="example-head">SECTION A — CASH</div>
+        <table class="field-table">
+          <thead><tr><th>Line Item</th><th>What to Enter</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Cash</td><td>Total of all cash on hand and balances held in bank accounts as at the end of the reporting period</td><td>Combine petty cash, current accounts, and savings accounts. Do not net against overdrafts — those go in SDR2i under Payables.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example-wrap">
+        <div class="example-head">SECTION B — INVESTMENTS</div>
+        <table class="field-table">
+          <thead><tr><th>Line Item</th><th>What to Enter</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Fixed Deposits</td><td>Carrying value of all term/fixed deposit accounts as at the end of the reporting period</td><td>Use the principal plus accrued interest if recognised. Confirm figures against bank certificates or statements.</td></tr>
+            <tr><td>Govt. of Ghana Treasury Bills</td><td>Face or amortised cost of T-Bills held as at the end of the reporting period</td><td>Short-term government paper only. Obtain balances from your broker/bank statement.</td></tr>
+            <tr><td>Securities (GSE-listed)</td><td>Market value of quoted shares held, using the closing price at the end of the reporting period multiplied by units held</td><td>Source prices from the Ghana Stock Exchange daily bulletin or your stockbroker's statement.</td></tr>
+            <tr><td>Other Securities</td><td>Carrying value of unlisted bonds, corporate notes, or other debt instruments not quoted on the GSE</td><td>Report at amortised cost or cost if fair value is not reliably determinable.</td></tr>
+            <tr><td>Equity / Money Market Mutual Fund</td><td>Current unit/NAV value of all mutual fund holdings as at the end of the reporting period</td><td>Obtain the Net Asset Value per unit from your fund manager's statement and multiply by units held.</td></tr>
+            <tr><td>Investment Properties</td><td>Carrying value of property held for rental income or capital appreciation (not owner-occupied)</td><td>Distinct from your office premises. Report at fair value or cost less depreciation per your accounting policy.</td></tr>
+            <tr><td>Other Investments</td><td>Any investment that does not fit the above categories</td><td>Provide a brief description in SDR4. Examples include private equity stakes or unlisted preference shares.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 5: SDR2 — RECEIVABLES & PPE ══ -->
+  <div class="slide slide-content" data-slide="5">
+    <div class="slide-header">
+      <span class="slide-num">05 / 13</span>
+      <span class="slide-tag">SDR2</span>
+      <h2 class="slide-htitle">SDR2 — Assets: Receivables &amp; PPE</h2>
+    </div>
+    <div class="slide-body">
+      <div class="example-wrap">
+        <div class="example-head">SECTION C — RECEIVABLES &amp; OTHER CURRENT ASSETS</div>
+        <table class="field-table">
+          <thead><tr><th>Line Item</th><th>What to Enter</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Staff Loans and Advances</td><td>Total outstanding balances of loans or salary advances given to employees as at the end of the reporting period</td><td>Report net of any specific provisions for doubtful recovery. Include all grades of staff.</td></tr>
+            <tr><td>Rent Advance</td><td>Prepaid rent paid in advance that covers periods beyond the current reporting period end date</td><td>Only the unexpired portion belongs here. For example, if you paid 2 years' rent and 6 months remain, include only those 6 months' value.</td></tr>
+            <tr><td>Due from Insurers</td><td>Total commissions and other amounts owed to you by insurance companies as at the end of the reporting period</td><td>This is your commission receivable. Cross-reference against SDR6i (Outstanding Commission). Include all aged balances — do not net off amounts you owe the insurer.</td></tr>
+            <tr><td>Due from Related Parties</td><td>Amounts owed to your brokerage by parent companies, subsidiaries, or affiliated entities</td><td>Disclose on an arm's-length basis. Ensure these are properly supported by intercompany agreements or invoices.</td></tr>
+            <tr><td>Deferred Tax Asset</td><td>DTA arising from deductible temporary differences (e.g. provisions not yet tax-deductible) recognised per your accounting policy</td><td>Only include if it is probable that sufficient future taxable profit will be available to utilise it. Per audited accounts.</td></tr>
+            <tr><td>Other Receivables</td><td>Any other amounts owed to the broker not captured in the lines above — e.g. VAT refunds, deposits with utilities, sundry debtors</td><td>If material, describe in the notes to your audited financial statements. Report net of any impairment provisions.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="example-wrap">
+        <div class="example-head">SECTION D — PROPERTY, PLANT &amp; EQUIPMENT (PPE) / NON-CURRENT ASSETS</div>
+        <table class="field-table">
+          <thead><tr><th>Line Item</th><th>What to Enter</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Land &amp; Buildings</td><td>Net book value (NBV) of land and buildings owned and used in the business as at the end of the reporting period</td><td>NBV = Cost (or revalued amount) less accumulated depreciation. Land is not depreciated. Owner-occupied only — property held for investment goes under Investment Properties.</td></tr>
+            <tr><td>Plant and Equipment</td><td>NBV of all plant, machinery, and general office equipment owned or held under finance lease</td><td>Include right-of-use assets under IFRS 16 if applicable. Depreciate over the useful economic life per your policy.</td></tr>
+            <tr><td>Computer Hardware and Software</td><td>NBV of all IT equipment (computers, servers, printers) and purchased/developed software</td><td>Hardware is tangible PPE; software may be an intangible asset. If material, report separately. Amortise software over its useful life.</td></tr>
+            <tr><td>Motor Vehicles</td><td>NBV of all company-owned vehicles used in the business as at the end of the reporting period</td><td>NBV = Cost less accumulated depreciation. Exclude personally-owned vehicles. Typical useful life is 4–5 years.</td></tr>
+            <tr><td>Furniture and Fittings</td><td>NBV of office furniture, fixtures, and interior fittings as at the end of the reporting period</td><td>Includes desks, chairs, shelving, partitions, and built-in fittings. Depreciate over useful life (typically 5–10 years).</td></tr>
+            <tr><td>Others (Non-Current)</td><td>Any other non-current asset not listed above — e.g. intangible assets (goodwill, licences, trademarks), long-term deposits, or capital work-in-progress</td><td>Describe briefly. Capital work-in-progress is not depreciated until the asset is brought into use.</td></tr>
+            <tr><td><strong>Total Assets</strong></td><td>Auto-calculated sum of all sections above</td><td>Must equal Total Liabilities + Equity in SDR2i. If it does not, the Validation sheet will show an error.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 5: SDR2 EXAMPLE ══ -->
+  <div class="slide slide-content" data-slide="6">
+    <div class="slide-header">
+      <span class="slide-num">06 / 13</span>
+      <span class="slide-tag">SDR2 · EXAMPLE</span>
+      <h2 class="slide-htitle">SDR2 — Worked Example</h2>
+    </div>
+    <div class="slide-body">
+      <div class="tip tip-info">
+        <span class="tip-icon">📋</span>
+        <span>Below is a realistic example for <strong>"Zenith Insurance Brokers Ltd"</strong> for an Annual (Q4) period. All figures are in GHC.</span>
+      </div>
+      <div class="example-wrap">
+        <div class="example-head">SDR2 — STATEMENT OF ASSETS · ZENITH INSURANCE BROKERS LTD</div>
+        <table class="example-table">
+          <thead><tr><th>Line Item</th><th>Current Period (GHC)</th><th>Prior Period (GHC)</th></tr></thead>
+          <tbody>
+            <tr><td>Cash (bank + petty cash)</td><td>185,400</td><td>142,000</td></tr>
+            <tr><td>Fixed Deposits</td><td>500,000</td><td>350,000</td></tr>
+            <tr><td>Govt. of Ghana T-Bills</td><td>250,000</td><td>200,000</td></tr>
+            <tr><td>Securities (GSE-listed)</td><td>75,000</td><td>60,000</td></tr>
+            <tr><td>Other Securities</td><td>0</td><td>0</td></tr>
+            <tr><td>Equity/Money Market Mutual Fund</td><td>120,000</td><td>100,000</td></tr>
+            <tr><td>Investment Properties</td><td>0</td><td>0</td></tr>
+            <tr><td>Other Investments</td><td>0</td><td>0</td></tr>
+            <tr><td><em>Total Investment</em></td><td><em>945,000</em></td><td><em>710,000</em></td></tr>
+            <tr><td>Staff Loans and Advances</td><td>18,000</td><td>12,000</td></tr>
+            <tr><td>Rent Advance</td><td>24,000</td><td>24,000</td></tr>
+            <tr><td>Due from Insurers</td><td>310,000</td><td>275,000</td></tr>
+            <tr><td>Other Receivables</td><td>15,000</td><td>8,000</td></tr>
+            <tr><td>Computer Hardware &amp; Software</td><td>45,000</td><td>52,000</td></tr>
+            <tr><td>Furniture &amp; Fittings</td><td>22,000</td><td>26,000</td></tr>
+            <tr><td>Motor Vehicles</td><td>110,000</td><td>130,000</td></tr>
+            <tr><td><strong>Total Assets</strong></td><td><strong>1,489,000</strong></td><td><strong>1,237,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip tip-warn">
+        <span class="tip-icon">⚠️</span>
+        <span>The <strong>Total Assets</strong> figure (GHC 1,489,000 above) <em>must exactly equal</em> the <strong>Total Liabilities and Equity</strong> in SDR2i. The Validation sheet will flag "ERROR" if they differ.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 6: SDR2i EXPLANATION ══ -->
+  <div class="slide slide-content" data-slide="7">
+    <div class="slide-header">
+      <span class="slide-num">07 / 13</span>
+      <span class="slide-tag">SDR2i</span>
+      <h2 class="slide-htitle">SDR2i — Statement of Liabilities &amp; Equity</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card card-blue">
+        <h3>Purpose</h3>
+        <p>SDR2i is the <em>other side</em> of the balance sheet — what your brokerage <strong>owes</strong> and what belongs to shareholders. Total Liabilities + Equity must balance to Total Assets in SDR2. Three sections: <strong>Payables, Long-Term Liabilities, Equity</strong>.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Section 1 — Payables (Current)</span>
+          <table class="field-table">
+            <thead><tr><th>Line Item</th><th>What to Enter</th></tr></thead>
+            <tbody>
+              <tr><td>Bank Overdrafts &amp; Loans</td><td>Short-term borrowings, overdraft balances</td></tr>
+              <tr><td>Taxation</td><td>Income tax payable (current year)</td></tr>
+              <tr><td>Deferred Tax Liabilities</td><td>DTL from timing differences</td></tr>
+              <tr><td>Due to Related Parties</td><td>Intercompany amounts owed by you</td></tr>
+              <tr><td>Other Accruals &amp; Payables</td><td>Creditors, accruals, other current liabilities</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <span class="section-label">Section 2 — Long-Term Liabilities</span>
+          <table class="field-table">
+            <thead><tr><th>Line Item</th><th>What to Enter</th></tr></thead>
+            <tbody>
+              <tr><td>Bank Loans</td><td>Long-term portion of bank lending</td></tr>
+              <tr><td>Long-Term Employee Benefits</td><td>Gratuity obligations, pensions</td></tr>
+              <tr><td>Other Borrowings</td><td>Any other non-current liability</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <span class="section-label">Section 3 — Equity</span>
+      <table class="field-table">
+        <thead><tr><th>Line Item</th><th>What to Enter</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Stated Capital</td><td>Issued and fully paid-up capital</td><td>Per company register / legal records</td></tr>
+          <tr><td>Income Surplus</td><td>Auto-calculated — links from SDR3</td><td>= Retained earnings carried forward</td></tr>
+          <tr><td>Capital Surplus</td><td>Share premium / capital reserve</td><td>Amount above par on share issuance</td></tr>
+          <tr><td>Revaluation Reserve (Other)</td><td>Any other equity items not captured in Income Surplus or Capital Surplus</td><td>Must be disclosed in the company's audited financial statements</td></tr>
+          <tr><td><strong>Total Equity</strong></td><td>Auto-calculated</td><td></td></tr>
+          <tr><td><strong>Total Liabilities &amp; Equity</strong></td><td>Auto-calculated</td><td>Must = Total Assets (SDR2)</td></tr>
+          <tr><td><strong>Difference Check</strong></td><td>Auto-calculated — must show 0</td><td>Validation confirms balance</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 7: SDR2i EXAMPLE ══ -->
+  <div class="slide slide-content" data-slide="8">
+    <div class="slide-header">
+      <span class="slide-num">08 / 13</span>
+      <span class="slide-tag">SDR2i · EXAMPLE</span>
+      <h2 class="slide-htitle">SDR2i — Worked Example</h2>
+    </div>
+    <div class="slide-body">
+      <div class="tip tip-info">
+        <span class="tip-icon">📋</span>
+        <span>Continuing with <strong>Zenith Insurance Brokers Ltd</strong>. Total must equal SDR2 Total Assets of <strong>GHC 1,489,000</strong>.</span>
+      </div>
+      <div class="example-wrap">
+        <div class="example-head">SDR2i — LIABILITIES & EQUITY · ZENITH INSURANCE BROKERS LTD</div>
+        <table class="example-table">
+          <thead><tr><th>Line Item</th><th>Current Period (GHC)</th><th>Prior Period (GHC)</th></tr></thead>
+          <tbody>
+            <tr><td colspan="3" style="background:#F8FAFF;font-size:12px;font-weight:700;color:var(--navy);padding:8px 14px;">SECTION 1 — PAYABLES</td></tr>
+            <tr><td>Bank Overdrafts &amp; Loans</td><td>50,000</td><td>30,000</td></tr>
+            <tr><td>Taxation</td><td>35,000</td><td>28,000</td></tr>
+            <tr><td>Other Accruals &amp; Payables</td><td>120,000</td><td>95,000</td></tr>
+            <tr><td><em>Total Payables</em></td><td><em>205,000</em></td><td><em>153,000</em></td></tr>
+            <tr><td colspan="3" style="background:#F8FAFF;font-size:12px;font-weight:700;color:var(--navy);padding:8px 14px;">SECTION 2 — LONG-TERM LIABILITIES</td></tr>
+            <tr><td>Bank Loans (long-term)</td><td>180,000</td><td>220,000</td></tr>
+            <tr><td><em>Total Long-Term Liabilities</em></td><td><em>180,000</em></td><td><em>220,000</em></td></tr>
+            <tr><td colspan="3" style="background:#F8FAFF;font-size:12px;font-weight:700;color:var(--navy);padding:8px 14px;">SECTION 3 — EQUITY</td></tr>
+            <tr><td>Stated Capital</td><td>500,000</td><td>500,000</td></tr>
+            <tr><td>Income Surplus (from SDR3)</td><td>604,000</td><td>364,000</td></tr>
+            <tr><td><em>Total Equity</em></td><td><em>1,104,000</em></td><td><em>864,000</em></td></tr>
+            <tr><td><strong>Total Liabilities &amp; Equity</strong></td><td><strong>1,489,000</strong></td><td><strong>1,237,000</strong></td></tr>
+            <tr><td><strong>Difference (must = 0)</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip tip-good">
+        <span class="tip-icon">✅</span>
+        <span>The difference row shows <strong>0</strong> — meaning the balance sheet balances and the Validation sheet will show <strong>OK</strong> for this check.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 8: SDR3 EXPLANATION ══ -->
+  <div class="slide slide-content" data-slide="9">
+    <div class="slide-header">
+      <span class="slide-num">09 / 13</span>
+      <span class="slide-tag">SDR3</span>
+      <h2 class="slide-htitle">SDR3 — Statement of Income</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card card-green">
+        <h3>Purpose</h3>
+        <p>SDR3 is your broker's <strong>income statement (P&amp;L)</strong> for the reporting period. It shows commission income less expenses to derive profit, then tracks retained earnings (Income Surplus) flowing to SDR2i. The sheet also references SDR3i for your detailed G&amp;A expense breakdown.</p>
+      </div>
+      <table class="field-table">
+        <thead><tr><th>Line Item</th><th>What to Enter</th><th>Source / Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Commission Income</td><td>Total commissions earned from insurers for the reporting period</td><td>Must match SDR5 total</td></tr>
+          <tr><td>General &amp; Admin Expenses</td><td>Auto-pulled from SDR3i total</td><td>Do not manually override</td></tr>
+          <tr><td>Operational Results</td><td>Auto-calculated (Commission − G&amp;A)</td><td>Can be negative (a loss is valid)</td></tr>
+          <tr><td>Dividend Income</td><td>Dividends received on investments</td><td>From shares / mutual funds held</td></tr>
+          <tr><td>Interest Income</td><td>Bank interest, T-Bill returns, FD interest</td><td>Gross of withholding tax</td></tr>
+          <tr><td>Rent Income</td><td>Rental receipts from investment property</td><td></td></tr>
+          <tr><td>Exchange Gain</td><td>FX translation gains (net)</td><td>Negative value = loss</td></tr>
+          <tr><td>Unrealised Gains on Inv. Property</td><td>Fair value movement on investment property</td><td>If not applicable, enter 0</td></tr>
+          <tr><td>Other Income</td><td>Any other income stream</td><td>Detail in SDR3ii</td></tr>
+          <tr><td>Total Investment Income</td><td>Auto-calculated</td><td>Sum of all investment/other income lines</td></tr>
+          <tr><td>Profit/Loss Before Tax</td><td>Auto-calculated</td><td>Operational Results + Total Inv. Income</td></tr>
+          <tr><td>Taxation</td><td>Income tax charge for the year</td><td>Per tax computation / audited accounts</td></tr>
+          <tr><td>Profit After Tax</td><td>Auto-calculated</td><td></td></tr>
+          <tr><td>Income Surplus B/d</td><td>Opening retained earnings (1 Jan of the current reporting year)</td><td>= Closing balance from prior year's audited accounts</td></tr>
+          <tr><td>Profit After Tax B/d</td><td>Auto-calculated (cumulative)</td><td></td></tr>
+          <tr><td>Dividend Payout</td><td>Dividends paid — enter as <strong>negative number</strong></td><td>e.g. −80,000 if GHC 80k was paid</td></tr>
+          <tr><td>Income Surplus (closing)</td><td>Auto-calculated → feeds SDR2i</td><td>= Opening + PAT − Dividends</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 9: SDR3 EXAMPLE ══ -->
+  <div class="slide slide-content" data-slide="10">
+    <div class="slide-header">
+      <span class="slide-num">10 / 13</span>
+      <span class="slide-tag">SDR3 · EXAMPLE</span>
+      <h2 class="slide-htitle">SDR3 — Worked Example</h2>
+    </div>
+    <div class="slide-body">
+      <div class="example-wrap">
+        <div class="example-head">SDR3 — STATEMENT OF INCOME · ZENITH INSURANCE BROKERS LTD</div>
+        <table class="example-table">
+          <thead><tr><th>Line Item</th><th>Current Period (GHC)</th><th>Prior Period (GHC)</th></tr></thead>
+          <tbody>
+            <tr><td>Commission Income</td><td>1,200,000</td><td>980,000</td></tr>
+            <tr><td>General &amp; Admin Expenses (from SDR3i)</td><td>(820,000)</td><td>(710,000)</td></tr>
+            <tr><td><em>Operational Results</em></td><td><em>380,000</em></td><td><em>270,000</em></td></tr>
+            <tr><td>Dividend Income</td><td>12,000</td><td>8,000</td></tr>
+            <tr><td>Interest Income (T-Bills, FDs)</td><td>48,000</td><td>35,000</td></tr>
+            <tr><td>Exchange Gain / (Loss)</td><td>5,000</td><td>(3,000)</td></tr>
+            <tr><td>Other Income</td><td>10,000</td><td>6,000</td></tr>
+            <tr><td><em>Total Investment Income</em></td><td><em>75,000</em></td><td><em>46,000</em></td></tr>
+            <tr><td><strong>Profit / (Loss) Before Tax</strong></td><td><strong>455,000</strong></td><td><strong>316,000</strong></td></tr>
+            <tr><td>Taxation</td><td>(91,000)</td><td>(63,200)</td></tr>
+            <tr><td><strong>Profit After Tax</strong></td><td><strong>364,000</strong></td><td><strong>252,800</strong></td></tr>
+            <tr><td>Income Surplus B/d (opening)</td><td>320,000</td><td>147,200</td></tr>
+            <tr><td>Dividend Payout (negative)</td><td>(80,000)</td><td>(80,000)</td></tr>
+            <tr><td><strong>Income Surplus (closing → SDR2i)</strong></td><td><strong>604,000</strong></td><td><strong>320,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip tip-good">
+        <span class="tip-icon">✅</span>
+        <span>The closing Income Surplus of <strong>GHC 604,000</strong> feeds directly into <strong>SDR2i Equity section</strong> — confirming the balance sheet link. Notice dividends entered as <strong>−80,000</strong> (negative).</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 10: SDR3i EXPLANATION & EXAMPLE ══ -->
+  <div class="slide slide-content" data-slide="11">
+    <div class="slide-header">
+      <span class="slide-num">11 / 13</span>
+      <span class="slide-tag">SDR3i</span>
+      <h2 class="slide-htitle">SDR3i — General &amp; Administrative Expenses</h2>
+    </div>
+    <div class="slide-body">
+      <div class="card card-slate">
+        <h3>Purpose</h3>
+        <p>SDR3i is the <strong>supporting schedule</strong> for G&amp;A expenses shown in SDR3. Enter each expense category for the reporting period. The total auto-flows into SDR3. <em>Any expenses not in the predefined lines go into "Others"</em> — use SDR3ii to detail them.</p>
+      </div>
+      <div class="grid-2">
+        <div class="example-wrap">
+          <div class="example-head">SDR3i — FIELDS</div>
+          <table class="example-table">
+            <thead><tr><th>Expense Line</th><th>Current Period (GHC)</th></tr></thead>
+            <tbody>
+              <tr><td>Salaries &amp; Allowances</td><td>420,000</td></tr>
+              <tr><td>Directors Remuneration</td><td>60,000</td></tr>
+              <tr><td>Management Fees</td><td>0</td></tr>
+              <tr><td>Professional Fees</td><td>25,000</td></tr>
+              <tr><td>Printing &amp; Stationery</td><td>8,000</td></tr>
+              <tr><td>Communication</td><td>12,000</td></tr>
+              <tr><td>Utilities</td><td>18,000</td></tr>
+              <tr><td>Levies &amp; Licensing</td><td>15,000</td></tr>
+              <tr><td>Subscriptions</td><td>5,000</td></tr>
+              <tr><td>Audit Fees</td><td>20,000</td></tr>
+              <tr><td>Travelling &amp; Transport</td><td>22,000</td></tr>
+              <tr><td>ICT</td><td>30,000</td></tr>
+              <tr><td>Repairs &amp; Maintenance</td><td>14,000</td></tr>
+              <tr><td>Rent &amp; Occupancy Cost</td><td>48,000</td></tr>
+              <tr><td>Training &amp; Development</td><td>10,000</td></tr>
+              <tr><td>Medical Expenses</td><td>8,000</td></tr>
+              <tr><td>Bonus &amp; Gratuities</td><td>35,000</td></tr>
+              <tr><td>Finance Charges</td><td>22,000</td></tr>
+              <tr><td>Others (detail in SDR3ii)</td><td>28,000</td></tr>
+              <tr><td><strong>TOTAL</strong></td><td><strong>820,000</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 11: OTHER SHEETS ══ -->
+  <div class="slide slide-content" data-slide="12">
+    <div class="slide-header">
+      <span class="slide-num">12 / 13</span>
+      <span class="slide-tag">OTHER SHEETS</span>
+      <h2 class="slide-htitle">Quick Reference — SDR4 to SDR10</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>SDR4 — Investments Movement</h3>
+          <p>For each investment category, enter: <strong>(1)</strong> Opening value, <strong>(2)</strong> Acquisitions, <strong>(3)</strong> Disposals, <strong>(4)</strong> Write-offs/provisions, <strong>(5)</strong> Revaluations. Closing value is auto-calculated as (1)+(2)−(3)−(4)+(5).</p>
+        </div>
+        <div class="card card-blue">
+          <h3>SDR5 — Commission by Insurer</h3>
+          <p>List each insurer you placed business with and the <strong>total commission earned</strong> from each. The SDR5 total must exactly equal the <strong>Commission Income</strong> line in SDR3. SDR5i breaks this down by <em>class of business</em> (Fire, Motor, Life, etc.).</p>
+        </div>
+        <div class="card card-red">
+          <h3>SDR6 — Unpaid Claims</h3>
+          <p>Report every claim submitted to insurers on behalf of clients where payment has <strong>not yet been received</strong>. For each: insurer name, claim number, insured name, type, amount, date documents submitted, and days delayed.</p>
+        </div>
+        <div class="card card-green">
+          <h3>SDR6i — Outstanding Commission</h3>
+          <p>List insurers who owe you commission. For each: insurer, class of business, amount owed, date premium was paid (which triggers commission due), and number of days outstanding.</p>
+        </div>
+        <div class="card card-slate">
+          <h3>SDR10 — Corporate Info</h3>
+          <p>Complete your company's head office address, telephone, fax, and contact person. Add Managing Director, Principal Officer, and Financial Manager/Officer details (name, citizenship, address). Include external auditor details.</p>
+        </div>
+        <div class="card">
+          <h3>SDR10i / SDR10ii — Directors &amp; Staff</h3>
+          <p><strong>SDR10i:</strong> List all board directors (Chairman, independents, others) with citizenship and address. <strong>SDR10ii:</strong> Complete branch office analysis by region and staff movement analysis (beginning, new appointments, resignations, dismissals, year-end count) across staff grades.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 12: SUBMISSION CHECKLIST ══ -->
+  <div class="slide slide-content" data-slide="13">
+    <div class="slide-header">
+      <span class="slide-num">13 / 13</span>
+      <span class="slide-tag">CHECKLIST</span>
+      <h2 class="slide-htitle">Pre-Submission Checklist</h2>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div>
+          <span class="section-label">Financial Accuracy</span>
+          <ul class="steps">
+            <li><span class="step-num">✓</span><span>SDR2 Total Assets = SDR2i Total Liabilities + Equity <badge class="badge badge-green">Validation: OK</badge></span></li>
+            <li><span class="step-num">✓</span><span>SDR3 Commission Income = SDR5 Total Commission <span class="badge badge-green">Validation: OK</span></span></li>
+            <li><span class="step-num">✓</span><span>SDR3i Total G&amp;A feeds correctly into SDR3</span></li>
+            <li><span class="step-num">✓</span><span>SDR4 Closing Investment values reconcile to SDR2</span></li>
+            <li><span class="step-num">✓</span><span>SDR3 Income Surplus (closing) = SDR2i Income Surplus</span></li>
+          </ul>
+        </div>
+        <div>
+          <span class="section-label">Completeness</span>
+          <ul class="steps">
+            <li><span class="step-num">✓</span><span>Company name entered on every sheet</span></li>
+            <li><span class="step-num">✓</span><span>Both Current Period and Prior Period columns filled</span></li>
+            <li><span class="step-num">✓</span><span>Dividend payout entered as a <strong>negative</strong> figure</span></li>
+            <li><span class="step-num">✓</span><span>SDR6 / SDR6i completed or explicitly zeroed if no outstanding items</span></li>
+            <li><span class="step-num">✓</span><span>SDR10 / SDR10i / SDR10ii corporate details fully populated</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip tip-good" style="margin-top:4px;">
+        <span class="tip-icon">🏁</span>
+        <span>Open the <strong>Validation sheet</strong> and confirm all items display <span class="badge badge-green">OK</span> before submitting to NIC. File the completed workbook together with your audited financial statements as required.</span>
+      </div>
+      <div class="card" style="margin-top:4px;">
+        <h3>Common Errors to Avoid</h3>
+        <p>          <span class="badge badge-red">❌</span> Entering Commission Income in SDR3 that doesn't match SDR5 sum<br><br>
+          <span class="badge badge-red">❌</span> Forgetting to enter the <strong>Opening Income Surplus B/d</strong> from your prior year's closing audited accounts<br><br>
+          <span class="badge badge-red">❌</span> Entering positive dividend figures instead of negative in SDR3
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- NAV BAR -->
+<nav>
+  <button id="prev" onclick="go(-1)" title="Previous">&#8592;</button>
+  <div class="dot-row" id="dots"></div>
+  <span id="slide-counter">1 / 13</span>
+  <button id="next" onclick="go(1)" title="Next">&#8594;</button>
+</nav>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const dotsEl = document.getElementById('dots');
+  const counter = document.getElementById('slide-counter');
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = Math.max(0, Math.min(total - 1, n));
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + total;
+    document.getElementById('prev').disabled = current === 0;
+    document.getElementById('next').disabled = current === total - 1;
+  }
+
+  function go(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+  });
+
+  goTo(0);
+</script>
+</body>
+</html>
